@@ -404,3 +404,5 @@ a:hover { border-bottom-color: var(--red); }
   --red: #f0675f;
   --rule: #3a3c66;
 }
+
+.pub-authors sup { font-size: 0.7em; line-height: 0; }
