@@ -19,9 +19,8 @@
 
 * { box-sizing: border-box; }
 
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
+/* Keeps the zoom between sections from causing a sideways scrollbar */
+html { overflow-x: clip; }
 
 body {
   margin: 0;
@@ -46,6 +45,7 @@ a {
   border-bottom: 1px solid transparent;
 }
 a:hover { border-bottom-color: var(--red); }
+[tabindex="-1"]:focus { outline: none; }
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;

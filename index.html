@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
 </head>
@@ -431,6 +431,52 @@
     document.addEventListener('click', (e) => { if (!e.target.closest('.site-header')) setOpen(false); });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); button.focus(); }
+    });
+  })();
+
+  // Menu links zoom to their section. Visitors who prefer reduced motion get
+  // the browser's normal jump instead.
+  (function () {
+    const main = document.querySelector('main');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let latest = 0;
+
+    function play(frames, duration, easing) {
+      main.style.transformOrigin = '50% ' + (window.scrollY + window.innerHeight / 2) + 'px';
+      const animation = main.animate(frames, { duration: duration, easing: easing, fill: 'both' });
+      // The timeout keeps the page usable if the browser pauses the animation
+      const timeout = new Promise((resolve) => setTimeout(resolve, duration + 300));
+      return Promise.race([animation.finished.catch(() => {}), timeout]).then(() => animation);
+    }
+
+    async function zoomTo(target) {
+      const turn = ++latest;
+      await play(
+        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(0.95)' }], 180, 'ease-in');
+      if (turn !== latest) return;
+
+      // Clear the zoom while hidden, so the section position is measured at full size
+      main.style.opacity = '0';
+      main.getAnimations().forEach((animation) => animation.cancel());
+      if (target.id === 'top') window.scrollTo({ top: 0, behavior: 'instant' });
+      else target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+
+      const zoomIn = play(
+        [{ opacity: 0, transform: 'scale(1.05)' }, { opacity: 1, transform: 'none' }], 380, 'cubic-bezier(0.2, 0.7, 0.2, 1)');
+      main.style.opacity = '';
+      (await zoomIn).cancel();
+    }
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link || still.matches || !main.animate || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      try { history.pushState(null, '', link.getAttribute('href')); } catch (err) {}
+      zoomTo(target);
     });
   })();
 
