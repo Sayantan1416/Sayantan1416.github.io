@@ -169,9 +169,10 @@ a:hover { border-bottom-color: var(--red); }
 }
 .hero-about {
   max-width: 66ch;
-  margin: 0 0 26px;
-  font-size: 1.06rem;
+  margin: 0 0 14px;
+  font-size: 1.12rem;
 }
+.hero .links { margin-top: 26px; }
 
 .links {
   display: flex;
