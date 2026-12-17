@@ -439,34 +439,60 @@
   (function () {
     const main = document.querySelector('main');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const header = document.querySelector('.site-header');
     let latest = 0;
+    let destination = null;
 
+    function goTo(target) {
+      if (target.id === 'top') window.scrollTo({ top: 0, behavior: 'instant' });
+      else target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+
+    // True when the visitor is already reading this section, or is at the end of
+    // the page and cannot get any closer to it
+    function isHere(target) {
+      const line = header.offsetHeight + 8;
+      const box = target.closest('section').getBoundingClientRect();
+      if (box.top <= line && box.bottom > line) return true;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      return atEnd && box.top > line;
+    }
+
+    // Zooms only the sections on screen, which stays smooth on slower devices
     function play(frames, duration, easing) {
-      main.style.transformOrigin = '50% ' + (window.scrollY + window.innerHeight / 2) + 'px';
-      const animation = main.animate(frames, { duration: duration, easing: easing, fill: 'both' });
+      const animations = [...main.children].map((section) => {
+        const box = section.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > window.innerHeight) return null;
+        section.style.transformOrigin = '50% ' + (window.innerHeight / 2 - box.top) + 'px';
+        return section.animate(frames, { duration: duration, easing: easing, fill: 'both' });
+      }).filter(Boolean);
       // The timeout keeps the page usable if the browser pauses the animation
       const timeout = new Promise((resolve) => setTimeout(resolve, duration + 300));
-      return Promise.race([animation.finished.catch(() => {}), timeout]).then(() => animation);
+      return Promise.race([Promise.all(animations.map((a) => a.finished)).catch(() => {}), timeout]);
+    }
+
+    function clearZoom() {
+      [...main.children].forEach((section) => section.getAnimations().forEach((a) => a.cancel()));
     }
 
     async function zoomTo(target) {
       const turn = ++latest;
+      destination = target;
       await play(
         [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(0.95)' }], 180, 'ease-in');
       if (turn !== latest) return;
 
-      // Clear the zoom while hidden, so the section position is measured at full size
-      main.style.opacity = '0';
-      main.getAnimations().forEach((animation) => animation.cancel());
-      if (target.id === 'top') window.scrollTo({ top: 0, behavior: 'instant' });
-      else target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      // Clear the zoom first, so the section position is measured at full size
+      clearZoom();
+      goTo(target);
       target.tabIndex = -1;
       target.focus({ preventScroll: true });
 
-      const zoomIn = play(
+      await play(
         [{ opacity: 0, transform: 'scale(1.05)' }, { opacity: 1, transform: 'none' }], 380, 'cubic-bezier(0.2, 0.7, 0.2, 1)');
-      main.style.opacity = '';
-      (await zoomIn).cancel();
+      if (turn !== latest) return;
+      clearZoom();
+      destination = null;
     }
 
     document.addEventListener('click', (e) => {
@@ -475,8 +501,12 @@
       const target = document.querySelector(link.getAttribute('href'));
       if (!target) return;
       e.preventDefault();
-      try { history.pushState(null, '', link.getAttribute('href')); } catch (err) {}
-      zoomTo(target);
+      if (destination === target) return; // already on the way there
+      if (location.hash !== link.getAttribute('href')) {
+        try { history.pushState(null, '', link.getAttribute('href')); } catch (err) {}
+      }
+      if (!destination && isHere(target)) goTo(target); // same section: no zoom
+      else zoomTo(target);
     });
   })();
 
