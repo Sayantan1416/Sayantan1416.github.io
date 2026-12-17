@@ -6,7 +6,8 @@
 <title>Sayantan Chakraborty</title>
 <meta name="description" content="Sayantan Chakraborty, undergraduate researcher in Health Economics and Behavioral Economics, University of Dhaka.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22central%22 text-anchor=%22middle%22 font-size=%2248%22>%F0%9F%8E%93</text></svg>">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#1b1c45">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
 </head>
@@ -15,7 +16,7 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="#top">Sayantan Chakraborty</a>
-    <nav>
+    <nav id="site-nav" aria-label="Main">
       <a href="#about">About</a>
       <a href="#education">Education</a>
       <a href="#experience">Experience</a>
@@ -26,9 +27,12 @@
       <a href="#contact">Contact</a>
       <a href="assets/Sayantan_Chakraborty_CV.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
       <i class="fa-solid fa-moon icon-dark" aria-hidden="true"></i>
       <i class="fa-solid fa-sun icon-light" aria-hidden="true"></i>
+    </button>
+    <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
     </button>
   </div>
 </header>
@@ -38,56 +42,63 @@
   <!-- Hero + About -->
   <section id="top" class="hero">
     <div class="wrap hero-grid">
-      <div class="hero-left">
-      <img class="hero-photo" src="assets/sayantan.png" alt="Portrait of Sayantan Chakraborty" width="164" height="164">
+      <div>
+        <img class="hero-photo" src="assets/sayantan.png" alt="Portrait of Sayantan Chakraborty" width="200" height="200">
+        <a class="hero-logo" href="https://ihe.du.ac.bd/" target="_blank" rel="noopener">
+          <img src="assets/ihe-logo-white.png" alt="Institute of Health Economics, University of Dhaka" width="640" height="106">
+        </a>
+      </div>
+      <div id="about">
         <h1>Sayantan Chakraborty</h1>
-        <p class="eyebrow">Undergraduate Researcher &middot; Health Economics</p>
-      <div class="hero-links">
-        <a href="mailto:sayantan-2022914514@ihe.du.ac.bd">Email</a>
-        <a class="icon-link" href="https://www.linkedin.com/in/sayantan-chakraborty-1416p/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-        <a class="icon-link" href="https://scholar.google.com/citations?user=QfxvioMAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
-        <a class="icon-link" href="https://www.researchgate.net/profile/Sayantan-Chakraborty-15" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><i class="ai ai-researchgate"></i></a>
-        <a class="icon-link" href="https://orcid.org/0009-0008-9564-6897" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid"></i></a>
-        <a href="assets/Sayantan_Chakraborty_CV.pdf" target="_blank" rel="noopener">Download CV</a>
-      </div>
-      </div>
-      <div class="hero-right" id="about">
-        <h2>About</h2>
-      <p>
-        I'm an undergraduate senior at the University of Dhaka currently
-        pursuing a B.S.S. in Health Economics. My work sits at the intersection of
-        economics, data science, and health. I'm especially interested in using
-        statistical methods, machine learning models, and large language models to
-        answer applied questions in health economics and public health. I currently
-        work as an Undergraduate Research Assistant under Prof. Lester R. Lusher at
-        the University of Pittsburgh, and as an Undergraduate Research Assistant in
-        Kinesiology under Sadia Anjum Ashrafi at Iowa State University, and
-        collaborate on several interdisciplinary AI-for-science and AI-for-health
-        projects.
-      </p>
+        <p class="hero-role">Undergraduate Researcher, Health Economics</p>
+        <p class="hero-about">
+          I'm an undergraduate senior at the University of Dhaka currently
+          pursuing a B.S.S. in Health Economics. My work sits at the intersection of
+          economics, data science, and health. I'm especially interested in using
+          statistical methods, machine learning models, and large language models to
+          answer applied questions in health economics and public health. I currently
+          work as an Undergraduate Research Assistant under Prof. Lester R. Lusher at
+          the University of Pittsburgh, and as an Undergraduate Research Assistant in
+          Kinesiology under Sadia Anjum Ashrafi at Iowa State University, and
+          collaborate on several interdisciplinary AI-for-science and AI-for-health
+          projects.
+        </p>
+        <div class="links">
+          <a class="primary" href="assets/Sayantan_Chakraborty_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+          <a href="mailto:sayantan-2022914514@ihe.du.ac.bd">Email</a>
+          <a class="icon-link" href="https://www.linkedin.com/in/sayantan-chakraborty-1416p/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          <a class="icon-link" href="https://scholar.google.com/citations?user=QfxvioMAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
+          <a class="icon-link" href="https://www.researchgate.net/profile/Sayantan-Chakraborty-15" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><i class="ai ai-researchgate"></i></a>
+          <a class="icon-link" href="https://orcid.org/0009-0008-9564-6897" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid"></i></a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Education -->
-  <section id="education" class="section alt">
+  <section id="education" class="section">
     <div class="wrap">
       <h2>Education</h2>
-      <div class="entry">
-        <div class="entry-head">
-          <h3>University of Dhaka, Dhaka, Bangladesh</h3>
-          <span class="entry-date">09/2023 - 11/2027 (Expected)</span>
+      <div class="entry entry-with-logo">
+        <a class="entry-logo" href="https://www.du.ac.bd/" target="_blank" rel="noopener">
+          <img src="assets/du-logo.png" alt="University of Dhaka" width="156" height="200">
+        </a>
+        <div>
+          <div class="entry-head">
+            <h3>University of Dhaka, Dhaka, Bangladesh</h3>
+            <span class="entry-date">09/2023 - 11/2027 (Expected)</span>
+          </div>
+          <p class="entry-role">
+            B.S.S. in Health Economics &middot;
+            <a href="https://ihe.du.ac.bd/" target="_blank" rel="noopener">Institute of Health Economics</a>
+          </p>
         </div>
-        <p class="entry-role">
-          B.S.S. in Health Economics &middot;
-          <a href="https://ihe.du.ac.bd/" target="_blank" rel="noopener">Institute of Health Economics</a>
-        </p>
       </div>
     </div>
   </section>
 
   <!-- Experience -->
-  <section id="experience" class="section">
+  <section id="experience" class="section alt">
     <div class="wrap">
       <h2>Work Experience</h2>
       <div class="entry">
@@ -294,7 +305,7 @@
         </li>
 
       </ol>
-      <p class="pub-venue">* Corresponding author, where designated.</p>
+      <p class="pub-venue pub-note">* Corresponding author, where designated.</p>
     </div>
   </section>
 
@@ -315,7 +326,7 @@
   </section>
 
   <!-- Awards -->
-  <section id="awards" class="section">
+  <section id="awards" class="section alt">
     <div class="wrap">
       <h2>Awards</h2>
       <ol class="pub-list">
@@ -331,7 +342,7 @@
   </section>
 
   <!-- Professional Service -->
-  <section id="service" class="section alt">
+  <section id="service" class="section">
     <div class="wrap">
       <h2>Professional Service</h2>
       <ol class="pub-list">
@@ -356,15 +367,15 @@
   </section>
 
   <!-- Contact -->
-  <section id="contact" class="section">
+  <section id="contact" class="section alt">
     <div class="wrap">
       <h2>Contact</h2>
-      <p>
+      <p class="contact-list">
         <strong>Email:</strong> <a href="mailto:sayantan-2022914514@ihe.du.ac.bd">sayantan-2022914514@ihe.du.ac.bd</a><br>
         <strong>Personal Email:</strong> <a href="mailto:sayantan14p@gmail.com">sayantan14p@gmail.com</a><br>
         <strong>Phone Number:</strong> +880 1306-480324
       </p>
-      <div class="hero-links">
+      <div class="links">
         <a class="icon-link" href="https://www.linkedin.com/in/sayantan-chakraborty-1416p/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
         <a class="icon-link" href="https://scholar.google.com/citations?user=QfxvioMAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
         <a class="icon-link" href="https://www.researchgate.net/profile/Sayantan-Chakraborty-15" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><i class="ai ai-researchgate"></i></a>
@@ -400,6 +411,24 @@
       const next = current === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+
+  // Compact menu on small screens
+  (function () {
+    const nav = document.getElementById('site-nav');
+    const button = document.getElementById('menu-toggle');
+    const icon = button.querySelector('i');
+    function setOpen(open) {
+      nav.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', String(open));
+      icon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    }
+    button.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.site-header')) setOpen(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); button.focus(); }
     });
   })();
 
